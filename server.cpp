@@ -96,14 +96,14 @@ static void client_process(void* data)
 #else /* SERVER_MIXED */
 #if SERVER_PROFILE_MIN_FS
 #if SERVER_CHACHA20
-	br_ssl_server_init_minf2c(&sc, CHAIN, CHAIN_LEN, &SKEY);
+	br_ssl_server_init_minf2c(&server_context, CHAIN, CHAIN_LEN, &SKEY);
 #else
-	br_ssl_server_init_minf2g(&sc, CHAIN, CHAIN_LEN, &SKEY);
+	br_ssl_server_init_minf2g(&server_context, CHAIN, CHAIN_LEN, &SKEY);
 #endif
 #elif SERVER_PROFILE_MIN_NOFS
-	br_ssl_server_init_minu2g(&sc, CHAIN, CHAIN_LEN, &SKEY);
+	br_ssl_server_init_minu2g(&server_context, CHAIN, CHAIN_LEN, &SKEY);
 #else
-	br_ssl_server_init_full_ec(&sc, CHAIN, CHAIN_LEN, BR_KEYTYPE_RSA, &SKEY);
+	br_ssl_server_init_full_ec(&server_context, CHAIN, CHAIN_LEN, BR_KEYTYPE_RSA, &SKEY);
 #endif
 #endif
 
