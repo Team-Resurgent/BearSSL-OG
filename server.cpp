@@ -48,7 +48,10 @@ typedef struct {
 static pthread_info_t threads[MAX_NUM_THREADS];
 
 static const char *HTTP_RES =
-	"HTTP/1.0 200 OK\r\n"
+	"HTTP/1.1 200 OK\r\n"
+	"Cache-Control: no-store, no-cache, must-revalidate\r\n"
+	"Pragma: no-cache\r\n"
+	"Expires: 0\r\n"
 	//"Content-Length: 46\r\n"
 	"Connection: close\r\n"
 	"Content-Type: text/html; charset=iso-8859-1\r\n"
